@@ -45,7 +45,7 @@
       "push": true
     },
     "version": {
-      "preVersionCommand": "pnpm nx run-many -t build -p expo-tsnet"
+      "preVersionCommand": "pnpm nx run-many -t build,build-ios,build-android -p expo-tsnet"
     },
     "changelog": {
       "workspaceChangelog": {

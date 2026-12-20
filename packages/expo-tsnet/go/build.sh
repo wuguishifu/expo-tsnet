@@ -96,8 +96,9 @@ build_android() {
     ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$(ls "$ANDROID_HOME/ndk" | sort -V | tail -1)"
     export ANDROID_NDK_HOME
   fi
+  # Google Play requires support for 16 KB pages, which NDKs before 28 don't link for by default.
   go tool gomobile bind -target=android/arm64,android/arm,android/amd64 -androidapi 24 \
-    -javapkg dev.wuguishifu.tsnet.core -ldflags="$LDFLAGS" \
+    -javapkg dev.wuguishifu.tsnet.core -ldflags="$LDFLAGS -extldflags=-Wl,-z,max-page-size=16384" \
     -o "$WORK/tsnetcore.aar" "${PACKAGES[@]}"
   install_library "$WORK/tsnetcore.aar" "$OUT/android/libs/tsnetcore.aar"
 }
