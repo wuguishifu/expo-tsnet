@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: packages/expo-tsnet/go/go.mod
+          cache-dependency-path: packages/expo-tsnet/go/go.sum
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm prettier --check .
+      - run: pnpm nx run-many -t typecheck,lint,build,test-go
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: packages/expo-tsnet/go/go.mod
+          cache-dependency-path: packages/expo-tsnet/go/go.sum
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm nx build-android expo-tsnet
+      - name: build the example app
+        working-directory: apps/example
+        run: |
+          pnpm expo prebuild -p android
+          cd android
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --console=plain
+
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: packages/expo-tsnet/go/go.mod
+          cache-dependency-path: packages/expo-tsnet/go/go.sum
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm nx build-ios expo-tsnet
+      - name: build the example app
+        working-directory: apps/example
+        run: |
+          pnpm expo prebuild -p ios
+          xcodebuild -project ios/TsnetExample.xcodeproj -scheme TsnetExample -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -skipMacroValidation ARCHS=arm64 build

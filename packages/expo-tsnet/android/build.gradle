@@ -3,14 +3,16 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
+def packageJson = new groovy.json.JsonSlurper().parse(file('../package.json'))
+
 group = 'dev.wuguishifu.tsnet'
-version = '0.0.0'
+version = packageJson.version
 
 android {
   namespace "dev.wuguishifu.tsnet"
   defaultConfig {
     versionCode 1
-    versionName "0.0.0"
+    versionName packageJson.version
   }
   lintOptions {
     abortOnError false
