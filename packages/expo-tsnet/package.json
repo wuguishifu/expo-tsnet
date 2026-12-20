@@ -26,6 +26,7 @@
     "dist",
     "!dist/**/*.tsbuildinfo",
     "src",
+    "bin",
     "app.plugin.js",
     "expo-module.config.json",
     "Package.swift",
@@ -35,6 +36,9 @@
     "go",
     "!go/*_test.go"
   ],
+  "bin": {
+    "expo-tsnet": "./bin/expo-tsnet.js"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

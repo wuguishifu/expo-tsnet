@@ -265,6 +265,16 @@ func Status() string {
 	return last.json()
 }
 
+// StateDir returns the directory the node keeps its state in, or "" if it isn't started. Other Go
+// packages bound into the same binary can keep files there, under a directory of their own.
+func StateDir() string {
+	n, err := currentNode()
+	if err != nil {
+		return ""
+	}
+	return n.config.Dir
+}
+
 type peer struct {
 	HostName string   `json:"hostName"`
 	DNSName  string   `json:"dnsName"`
