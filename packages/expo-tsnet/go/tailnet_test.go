@@ -3,6 +3,7 @@ package tsnetcore
 import (
 	"encoding/json"
 	"net/http"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -132,17 +133,24 @@ func TestInteractiveLogin(t *testing.T) {
 	if !control.CompleteAuth(s.AuthURL) {
 		t.Fatal("control didn't recognize the login URL")
 	}
-	if s := waitForState(t, stateRunning); s.AuthURL != "" {
-		t.Errorf("still has a login URL: %+v", s)
+	loggedIn := waitForState(t, stateRunning)
+	if loggedIn.AuthURL != "" {
+		t.Errorf("still has a login URL: %+v", loggedIn)
 	}
 
-	// The login is on disk, so it survives a restart.
+	// The login is on disk, so a restart comes back as the same device.
 	Stop()
 	if s := currentStatus(t); s.State != stateStopped {
 		t.Errorf("after Stop: %+v", s)
 	}
+	nodes := control.NumNodes()
 	start(t, config{ControlURL: control.BaseURL(), Dir: dir})
-	waitForState(t, stateRunning)
+	if again := waitForState(t, stateRunning); !reflect.DeepEqual(again.Self, loggedIn.Self) {
+		t.Errorf("came back as %+v, was %+v", again.Self, loggedIn.Self)
+	}
+	if n := control.NumNodes(); n != nodes {
+		t.Errorf("restarting went from %d devices to %d", nodes, n)
+	}
 
 	if err := Logout(); err != nil {
 		t.Fatal(err)

@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'dev.wuguishifu.tsnet'
+version = '0.0.0'
+
+android {
+  namespace "dev.wuguishifu.tsnet"
+  defaultConfig {
+    versionCode 1
+    versionName "0.0.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // Built from go/ by `nx build-android expo-tsnet`.
+  implementation files('libs/tsnetcore.aar')
+  implementation 'com.facebook.react:react-android'
+}
