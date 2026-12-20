@@ -1,0 +1,10 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  '@swc/core': true
+  nx: true
+
+# React Native tooling expects a flat node_modules.
+nodeLinker: hoisted

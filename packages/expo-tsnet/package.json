@@ -1,0 +1,55 @@
+{
+  "name": "@wuguishifu/expo-tsnet",
+  "version": "0.0.0",
+  "description": "Expo module that embeds a Tailscale node in your app and routes fetch through it, without the Tailscale VPN",
+  "license": "MIT",
+  "author": "Bo Bramer (wuguishifu)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuguishifu/expo-tsnet.git",
+    "directory": "packages/expo-tsnet"
+  },
+  "homepage": "https://github.com/wuguishifu/expo-tsnet",
+  "keywords": [
+    "expo",
+    "expo-module",
+    "react-native",
+    "tailscale",
+    "tsnet",
+    "tailnet",
+    "wireguard"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "src"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@org/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "expo": "~59.0.5",
+    "react": "19.3.0",
+    "react-native": "0.89.1",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "expo": ">=56.0.0",
+    "react": "*",
+    "react-native": "*"
+  }
+}
