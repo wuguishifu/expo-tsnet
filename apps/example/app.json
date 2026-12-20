@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Tsnet Example",
+    "slug": "expo-tsnet-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "tsnet-example",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "useCocoaPods": false,
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.wuguishifu.tsnet.example",
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": true }
+      }
+    },
+    "android": {
+      "package": "dev.wuguishifu.tsnet.example",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      "@wuguishifu/expo-tsnet",
+      "expo-web-browser",
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}

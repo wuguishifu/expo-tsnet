@@ -5,3 +5,7 @@
 /.nx/workspace-data
 .nx/self-healing
 pnpm-lock.yaml
+**/android/build
+**/.build
+apps/example/ios
+apps/example/android
