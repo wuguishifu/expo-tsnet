@@ -1,0 +1,8 @@
+{
+  "name": "expo-tsnet",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/expo-tsnet/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {}
+}
