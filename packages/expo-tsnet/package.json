@@ -1,6 +1,6 @@
 {
   "name": "@wuguishifu/expo-tsnet",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Expo module that embeds a Tailscale node in your app and routes fetch through it, without the Tailscale VPN",
   "license": "MIT",
   "author": "Bo Bramer (wuguishifu)",
