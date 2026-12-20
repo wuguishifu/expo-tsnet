@@ -129,7 +129,8 @@ These count as tailnet addresses:
 - public names that resolve to a Tailscale IP
 - anything in `subnetRoutes`
 
-They're never sent over the regular network, even when no device on the tailnet has the address.
+Requests to Tailscale IPs and `subnetRoutes` never go over the regular network, even when no device on
+the tailnet has the address. Names the tailnet doesn't know are looked up in regular DNS.
 
 **Covered:** `fetch` and `XMLHttpRequest`, so also libraries built on them, like axios.
 
