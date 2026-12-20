@@ -116,7 +116,7 @@ function Peers() {
   return (
     <Section title="Peers">
       {peers.map((peer) => (
-        <Line key={peer.dnsName}>
+        <Line key={peer.ips[0]}>
           {`${peer.online ? '●' : '○'} ${peer.hostName}  ${peer.ips[0]}`}
         </Line>
       ))}
