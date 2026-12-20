@@ -1,0 +1,28 @@
+{
+  "name": "example",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/example/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "start": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "expo start", "cwd": "{projectRoot}" }
+    },
+    "prebuild": {
+      "executor": "nx:run-commands",
+      "options": { "command": "expo prebuild --clean", "cwd": "{projectRoot}" }
+    },
+    "run-ios": {
+      "executor": "nx:run-commands",
+      "dependsOn": [{ "projects": ["expo-tsnet"], "target": "build-ios" }],
+      "options": { "command": "expo run:ios", "cwd": "{projectRoot}" }
+    },
+    "run-android": {
+      "executor": "nx:run-commands",
+      "dependsOn": [{ "projects": ["expo-tsnet"], "target": "build-android" }],
+      "options": { "command": "expo run:android", "cwd": "{projectRoot}" }
+    }
+  }
+}

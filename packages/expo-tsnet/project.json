@@ -34,6 +34,17 @@
         "parallel": false,
         "cwd": "{projectRoot}/go"
       }
+    },
+    "dev-tailnet": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "command": "go test -run TestDevTailnet -count=1 -timeout=0 -v .",
+        "cwd": "{projectRoot}/go",
+        "env": {
+          "DEV_TAILNET": "1"
+        }
+      }
     }
   }
 }

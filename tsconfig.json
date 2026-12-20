@@ -5,6 +5,9 @@
   "references": [
     {
       "path": "./packages/expo-tsnet"
+    },
+    {
+      "path": "./apps/example"
     }
   ],
   "compilerOptions": {}
