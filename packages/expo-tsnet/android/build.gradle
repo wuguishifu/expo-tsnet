@@ -18,7 +18,8 @@ android {
 }
 
 dependencies {
-  // Built from go/ by `nx build-android expo-tsnet`.
-  implementation files('libs/tsnetcore.aar')
+  // Built from go/ by `nx build-android expo-tsnet`. `api` so that modules wrapping an app's own Go
+  // packages, which are built into it, can use them.
+  api files('libs/tsnetcore.aar')
   implementation 'com.facebook.react:react-android'
 }

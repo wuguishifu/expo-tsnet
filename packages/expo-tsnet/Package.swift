@@ -7,7 +7,9 @@ let package = Package(
   name: "expo-tsnet",
   platforms: [.iOS("16.4")],
   products: [
-    .library(name: "ExpoTsnet", targets: ["ExpoTsnet"])
+    .library(name: "ExpoTsnet", targets: ["ExpoTsnet"]),
+    // For modules wrapping an app's own Go packages, which are built into it.
+    .library(name: "TsnetCore", targets: ["TsnetCore"]),
   ],
   dependencies: [
     .package(path: "../../ExpoModulesCoreHeaders")

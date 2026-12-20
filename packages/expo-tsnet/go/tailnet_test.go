@@ -45,6 +45,29 @@ func TestReachesTailnet(t *testing.T) {
 	}
 }
 
+// What an app's own Go packages use.
+func TestDialForExtensions(t *testing.T) {
+	control := startControl(t)
+	startPeer(t, control, "server")
+	if dir := StateDir(); dir != "" {
+		t.Errorf("StateDir before Start = %q", dir)
+	}
+	dir := t.TempDir()
+	start(t, config{ControlURL: control.BaseURL(), Dir: dir})
+	if got := StateDir(); got != dir {
+		t.Errorf("StateDir = %q, want %q", got, dir)
+	}
+
+	client := &http.Client{Transport: &http.Transport{DialContext: Dial, DisableKeepAlives: true}}
+	res, err := client.Get("http://server")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := body(t, res); got != "hello from server" {
+		t.Errorf("got %q", got)
+	}
+}
+
 func TestReachesTailnetThroughTunnel(t *testing.T) {
 	control := startControl(t)
 	startPeer(t, control, "server")
