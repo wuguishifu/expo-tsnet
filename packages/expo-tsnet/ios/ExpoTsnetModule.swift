@@ -14,11 +14,9 @@ public class ExpoTsnetModule: Module {
       statusListener.onStatus = { [weak self] status in
         self?.sendEvent("onStatusChange", ["status": status])
       }
+      // Never cleared: after a JS reload the next module replaces it, and may already have by the time
+      // this one is destroyed.
       TsnetcoreSetStatusListener(statusListener)
-    }
-
-    OnDestroy {
-      TsnetcoreSetStatusListener(nil)
     }
 
     OnAppEntersForeground {
