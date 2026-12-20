@@ -1,0 +1,5 @@
+# Built from go/ by build-ios and build-android
+ios/TsnetCore.xcframework
+android/libs
+
+android/build

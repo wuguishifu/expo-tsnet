@@ -4,5 +4,36 @@
   "sourceRoot": "packages/expo-tsnet/src",
   "projectType": "library",
   "tags": [],
-  "targets": {}
+  "targets": {
+    "build-ios": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/go/**/*"],
+      "outputs": ["{projectRoot}/ios/TsnetCore.xcframework"],
+      "options": {
+        "command": "./build.sh ios",
+        "cwd": "{projectRoot}/go"
+      }
+    },
+    "build-android": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/go/**/*"],
+      "outputs": ["{projectRoot}/android/libs"],
+      "options": {
+        "command": "./build.sh android",
+        "cwd": "{projectRoot}/go"
+      }
+    },
+    "test-go": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/go/**/*"],
+      "options": {
+        "commands": ["go vet ./...", "go test -race ./..."],
+        "parallel": false,
+        "cwd": "{projectRoot}/go"
+      }
+    }
+  }
 }
