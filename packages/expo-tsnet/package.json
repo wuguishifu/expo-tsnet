@@ -25,14 +25,22 @@
   "files": [
     "dist",
     "!dist/**/*.tsbuildinfo",
-    "src"
+    "src",
+    "app.plugin.js",
+    "expo-module.config.json",
+    "Package.swift",
+    "ios",
+    "android",
+    "!android/build",
+    "go",
+    "!go/*_test.go"
   ],
-  "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     "./package.json": "./package.json",
+    "./app.plugin.js": "./app.plugin.js",
     ".": {
       "@org/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
